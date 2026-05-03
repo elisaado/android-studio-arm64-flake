@@ -72,31 +72,33 @@
   writeScriptBin,
 }:
 let
-  asVersion = "2025.2.1.8";
-  ideaVersion = "2025.2.4";
-  jbrVersionTag = "21.0.9-linux-aarch64-b1038.76";
-  sdkRelease = "36.0.0";
+  asVersion = "2025.3.4.6";
+  asVersionName = "panda4";
+  ideaVersion = "2025.2.6.2";
+
+  jbrVersionTag = "21.0.10-linux-aarch64-b1163.110";
+  sdkRelease = "36.0.2";
   ndkVersion = "r29";
   ndkBuildNumber = "29.0.14206865";
 
   androidStudioSrc = fetchurl {
-    url = "https://redirector.gvt1.com/edgedl/android/studio/ide-zips/${asVersion}/android-studio-${asVersion}-linux.tar.gz";
-    sha256 = "sha256-eqai5G60OH3vH06iK4tKK2gCHvqFBlNHxBGHQ5/SUJY=";
+    url = "https://redirector.gvt1.com/edgedl/android/studio/ide-zips/${asVersion}/android-studio-${asVersionName}-linux.tar.gz";
+    sha256 = "sha256-Mqf/CayqOLSNYciIK+5+ITAiqLoNHxbABzOA+stQn9M=";
   };
 
   ideaSrc = fetchurl {
-    url = "https://download.jetbrains.com/idea/ideaIC-${ideaVersion}-aarch64.tar.gz";
-    sha256 = "sha256-fXp9VOtVsTIG6tnDqxFbBZmKClEME+vwszVBJwESUjw=";
+    url = "https://download-cdn.jetbrains.com/idea/ideaIC-${ideaVersion}-aarch64.tar.gz";
+    sha256 = "sha256-MKzxhE5RyXCupXd9BA8/CXJGrzZlgtlYZNRm/QDYVkw=";
   };
 
   jbrSrc = fetchurl {
     url = "https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk_ft-${jbrVersionTag}.tar.gz";
-    sha256 = "sha256-Y5mYTTds3Qco26Aqt2wf/2iNAzYxpntFGYdnaIxKwyY=";
+    sha256 = "sha256-C1EL7oM63z/vOdTZxFqFQKKqatgRS4BgLCopfK8xdTc=";
   };
 
   sdkSrc = fetchurl {
     url = "https://github.com/HomuHomu833/android-sdk-custom/releases/download/${sdkRelease}/android-sdk-aarch64-linux-musl.tar.xz";
-    sha256 = "sha256-Onm5ywY1HMsx1+KRALPxGjukvUkcg5ybu6p+F01gFGo=";
+    sha256 = "sha256-WnDzgXOuTkZcZh5gDnuRrvK7K48zVQVOQBYxxmjs0o8=";
   };
 
   ndkSrc = fetchurl {
@@ -118,6 +120,7 @@ let
     ];
   };
 
+  # TODO: make this point to a local dir, "android-studio-non-fhs" is a global, which means that if this package is installed twice with different versions, it will always point to one specific version
   entry = writeScriptBin "android-studio" ''
     #!${runtimeShell}
     exec ${fhsEnv}/bin/android-studio-fhs-env "android-studio-non-fhs" "$@"
