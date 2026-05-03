@@ -283,6 +283,7 @@ stdenv.mkDerivation {
     # wrapper script (that will get wrapped AGAIN below)
     mkdir -p "$out/bin"
     makeWrapper "$out/lib/android-studio/bin/studio.sh" "$out/bin/android-studio-non-fhs" \
+      --set   ANDROID_HOME      "$out/lib/android-sdk" \
       --set   ANDROID_SDK_ROOT  "$out/lib/android-sdk" \
       --set   ANDROID_NDK_HOME  "$out/lib/android-ndk/${ndkBuildNumber}" \
       --set   STUDIO_JDK        "$out/lib/android-studio/jbr" \

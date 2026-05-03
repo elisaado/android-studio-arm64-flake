@@ -33,5 +33,16 @@ export ANDROID_NDK_HOME="$HOME/Android/Ndk/<whatever build number>"
 
 And don't forget to add the following to your gradle.properties:
 ```gradle
-android.aapt2FromMavenOverride=$ANDROID_SDK_ROOT/build-tools/<version>/aapt2
+android.aapt2FromMavenOverride=<absolute path to sdk>/build-tools/<version>/aapt2
 ```
+
+### Initial setup
+
+The initial setup requires a bit of messy imperative work because Android studio really wants a writable SDK location, but cannot actually download a working ARM64 SDK..
+
+1. Create ~/Android/Sdk
+2. Copy the SDK from the Nix store to ~/Android/Sdk, e.g. `cp -r /nix/store/2hpg92vd6mshikqgy096g2maawipzr3p-android-studio-aarch64-2025.2.1.8/lib/android-sdk/* ~/Android/Sdk`
+3. Set the correct perms on ~/Android/Sdk, e.g. `chown <your user> -R ~/Android/Sdk` and `chmod 700 -R ~/Android/Sdk`
+4. After creating a project, set aapt2 to the correct location in `gradle.properties`, e.g. `android.aapt2FromMavenOverride=/home/<your user>/Android/Sdk/build-tools/<version>/aapt2`
+
+I am not sure if there is a better way to do step 4, as having this option set ruins multi-developer environments...
